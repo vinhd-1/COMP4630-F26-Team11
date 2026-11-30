@@ -6,4 +6,12 @@
     <string name="empty_dashboard">No shifts scheduled today</string>
     <string name="empty_employees">No employees yet</string>
     <string name="empty_schedule">No shifts for this date</string>
+    <string name="hint_name">Name</string>
+    <string name="hint_role">Job Role</string>
+    <string name="hint_contact">Contact Information</string>
+    <string name="label_active">Active Status</string>
+    <string name="action_save">Save</string>
+    <string name="error_required">Required</string>
+    <string name="title_add_employee">Add Employee</string>
+    <string name="title_edit_employee">Edit Employee</string>
 </resources>

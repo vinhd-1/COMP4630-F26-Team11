@@ -15,7 +15,22 @@
         android:id="@+id/navigation_employees"
         android:name="com.example.shiftmanage.EmployeesFragment"
         android:label="@string/title_employees"
-        tools:layout="@layout/fragment_employees" />
+        tools:layout="@layout/fragment_employees">
+        <action
+            android:id="@+id/action_navigation_employees_to_employeeFormFragment"
+            app:destination="@id/employeeFormFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/employeeFormFragment"
+        android:name="com.example.shiftmanage.EmployeeFormFragment"
+        android:label="@string/title_add_employee"
+        tools:layout="@layout/fragment_employee_form">
+        <argument
+            android:name="employeeId"
+            app:argType="long"
+            android:defaultValue="-1L" />
+    </fragment>
 
     <fragment
         android:id="@+id/navigation_schedule"
