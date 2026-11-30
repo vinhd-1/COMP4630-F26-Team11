@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">ShiftManage</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_employees">Employees</string>
+    <string name="title_schedule">Schedule</string>
+    <string name="empty_dashboard">No shifts scheduled today</string>
+    <string name="empty_employees">No employees yet</string>
+    <string name="empty_schedule">No shifts for this date</string>
 </resources>
