@@ -24,4 +24,12 @@
     <string name="empty_active_employees">No active employees</string>
     <string name="empty_inactive_employees">No inactive employees</string>
     <string name="action_add_employee">Add employee</string>
+    <string name="action_remove_employee">Remove Employee</string>
+    <string name="confirm_remove_title">Remove Employee</string>
+    <string name="confirm_remove_message">Are you sure you want to remove this employee?</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="employee_removed">Employee removed successfully</string>
+    <string name="error_remove_employee">Unable to remove employee</string>
+    <string name="error_linked_shifts">Cannot remove an employee with assigned shifts.</string>
 </resources>

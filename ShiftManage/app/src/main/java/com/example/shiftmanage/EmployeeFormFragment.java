@@ -10,7 +10,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 import androidx.appcompat.app.AppCompatActivity;
-
+import androidx.appcompat.app.AlertDialog;
+import android.widget.Toast;
 import com.example.shiftmanage.databinding.FragmentEmployeeFormBinding;
 
 public class EmployeeFormFragment extends Fragment {
@@ -51,6 +52,33 @@ public class EmployeeFormFragment extends Fragment {
         }
 
         binding.buttonSave.setOnClickListener(v -> saveEmployee());
+        if (employeeId != -1) {
+            binding.buttonRemove.setVisibility(View.VISIBLE);
+            binding.buttonRemove.setOnClickListener(v -> confirmRemoveEmployee());
+        }
+    }
+    private void confirmRemoveEmployee() {
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.confirm_remove_title)
+                .setMessage(R.string.confirm_remove_message)
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton(R.string.action_remove, (dialog, which) -> {
+                    removeEmployee();
+                })
+                .show();
+    }
+    private void removeEmployee() {
+        if (repository.delete(employeeId)) {
+            Toast.makeText(requireContext(),
+                    R.string.employee_removed,
+                    Toast.LENGTH_SHORT).show();
+
+            Navigation.findNavController(binding.getRoot()).navigateUp();
+        } else {
+            Toast.makeText(requireContext(),
+                    R.string.error_remove_employee,
+                    Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void saveEmployee() {

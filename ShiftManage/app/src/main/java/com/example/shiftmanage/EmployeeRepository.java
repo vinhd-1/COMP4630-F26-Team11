@@ -39,7 +39,15 @@ public class EmployeeRepository {
             return db.insert(EmployeeDatabaseHelper.TABLE_EMPLOYEES, null, values);
         }
     }
+    public boolean delete(long id) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
 
+        return db.delete(
+                EmployeeDatabaseHelper.TABLE_EMPLOYEES,
+                EmployeeDatabaseHelper.COLUMN_ID + " = ?",
+                new String[]{String.valueOf(id)}
+        ) > 0;
+    }
     public List<Employee> getAll() {
         List<Employee> list = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
