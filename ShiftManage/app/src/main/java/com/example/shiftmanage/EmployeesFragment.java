@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -15,11 +16,14 @@ import com.example.shiftmanage.databinding.FragmentEmployeesBinding;
 
 import java.util.List;
 
+/* Primary developers: Leo Dang (original list), Alexi Montesinos (status filters).
+ * Purpose: display and filter employees, and navigate to the existing employee form. */
 public class EmployeesFragment extends Fragment {
 
     private FragmentEmployeesBinding binding;
     private EmployeeAdapter adapter;
     private EmployeeRepository repository;
+    private EmployeeStatusViewModel statusViewModel;
 
     @Nullable
     @Override
@@ -32,6 +36,7 @@ public class EmployeesFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         repository = EmployeeRepository.getInstance(requireContext());
+        statusViewModel = new ViewModelProvider(requireActivity()).get(EmployeeStatusViewModel.class);
 
         adapter = new EmployeeAdapter(employee -> {
             Bundle bundle = new Bundle();
@@ -42,6 +47,23 @@ public class EmployeesFragment extends Fragment {
         binding.recyclerEmployees.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.recyclerEmployees.setAdapter(adapter);
 
+        statusViewModel.getEmployees().observe(getViewLifecycleOwner(), employees -> renderEmployees());
+        statusViewModel.getFilter().observe(getViewLifecycleOwner(), filter -> {
+            int id = R.id.filter_all;
+            if (EmployeeStatusViewModel.Filter.ACTIVE.name().equals(filter)) id = R.id.filter_active;
+            if (EmployeeStatusViewModel.Filter.INACTIVE.name().equals(filter)) id = R.id.filter_inactive;
+            if (binding.statusFilters.getCheckedChipId() != id) binding.statusFilters.check(id);
+            renderEmployees();
+        });
+        binding.statusFilters.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.isEmpty()) return;
+            int id = checkedIds.get(0);
+            EmployeeStatusViewModel.Filter filter = EmployeeStatusViewModel.Filter.ALL;
+            if (id == R.id.filter_active) filter = EmployeeStatusViewModel.Filter.ACTIVE;
+            if (id == R.id.filter_inactive) filter = EmployeeStatusViewModel.Filter.INACTIVE;
+            if (statusViewModel.getSelectedFilter() != filter) statusViewModel.selectFilter(filter);
+        });
+
         binding.fabAddEmployee.setOnClickListener(v -> {
             Navigation.findNavController(v).navigate(R.id.action_navigation_employees_to_employeeFormFragment);
         });
@@ -50,8 +72,19 @@ public class EmployeesFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        List<Employee> employees = repository.getAll();
+        statusViewModel.refresh(repository);
+    }
+
+    private void renderEmployees() {
+        List<Employee> employees = statusViewModel.getFilteredEmployees();
         adapter.setEmployees(employees);
+        int emptyMessage = R.string.empty_employees;
+        if (statusViewModel.getSelectedFilter() == EmployeeStatusViewModel.Filter.ACTIVE) {
+            emptyMessage = R.string.empty_active_employees;
+        } else if (statusViewModel.getSelectedFilter() == EmployeeStatusViewModel.Filter.INACTIVE) {
+            emptyMessage = R.string.empty_inactive_employees;
+        }
+        binding.textEmployees.setText(emptyMessage);
         if (employees.isEmpty()) {
             binding.textEmployees.setVisibility(View.VISIBLE);
             binding.recyclerEmployees.setVisibility(View.GONE);
@@ -64,6 +97,8 @@ public class EmployeesFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        binding.recyclerEmployees.setAdapter(null);
+        adapter = null;
         binding = null;
     }
 }

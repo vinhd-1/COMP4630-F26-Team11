@@ -14,4 +14,14 @@
     <string name="error_required">Required</string>
     <string name="title_add_employee">Add Employee</string>
     <string name="title_edit_employee">Edit Employee</string>
+    <string name="employee_overview">Employee overview</string>
+    <string name="status_explanation">Active employees are available for scheduling. Inactive employees are temporarily away.</string>
+    <string name="total_employees">Total employees</string>
+    <string name="employee_count">%1$d</string>
+    <string name="filter_all">All</string>
+    <string name="status_active">Active</string>
+    <string name="status_inactive">Inactive</string>
+    <string name="empty_active_employees">No active employees</string>
+    <string name="empty_inactive_employees">No inactive employees</string>
+    <string name="action_add_employee">Add employee</string>
 </resources>
