@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_dashboard">
+
+    <fragment
+        android:id="@+id/navigation_dashboard"
+        android:name="com.example.shiftmanage.DashboardFragment"
+        android:label="@string/title_dashboard"
+        tools:layout="@layout/fragment_dashboard" />
+
+    <fragment
+        android:id="@+id/navigation_employees"
+        android:name="com.example.shiftmanage.EmployeesFragment"
+        android:label="@string/title_employees"
+        tools:layout="@layout/fragment_employees">
+        <action
+            android:id="@+id/action_navigation_employees_to_employeeFormFragment"
+            app:destination="@id/employeeFormFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/employeeFormFragment"
+        android:name="com.example.shiftmanage.EmployeeFormFragment"
+        android:label="@string/title_add_employee"
+        tools:layout="@layout/fragment_employee_form">
+        <argument
+            android:name="employeeId"
+            app:argType="long"
+            android:defaultValue="-1L" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_schedule"
+        android:name="com.example.shiftmanage.ScheduleFragment"
+        android:label="@string/title_schedule"
+        tools:layout="@layout/fragment_schedule" />
+</navigation>
