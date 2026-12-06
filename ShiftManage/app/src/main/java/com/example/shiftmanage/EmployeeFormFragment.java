@@ -19,11 +19,15 @@ public class EmployeeFormFragment extends Fragment {
     private FragmentEmployeeFormBinding binding;
     private EmployeeRepository repository;
     private long employeeId = -1;
+    private boolean shiftsLoaded;
+    private boolean hasLinkedShifts;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         binding = FragmentEmployeeFormBinding.inflate(inflater, container, false);
+        shiftsLoaded = false;
+        hasLinkedShifts = false;
         return binding.getRoot();
     }
 
@@ -54,10 +58,23 @@ public class EmployeeFormFragment extends Fragment {
         binding.buttonSave.setOnClickListener(v -> saveEmployee());
         if (employeeId != -1) {
             binding.buttonRemove.setVisibility(View.VISIBLE);
+            binding.buttonRemove.setEnabled(false);
+            // Check the Room shift store before allowing removal from the employee store.
+            new ShiftRepository(requireContext()).getByEmployee(employeeId)
+                    .observe(getViewLifecycleOwner(), shifts -> {
+                        shiftsLoaded = true;
+                        hasLinkedShifts = shifts != null && !shifts.isEmpty();
+                        binding.buttonRemove.setEnabled(true);
+                    });
             binding.buttonRemove.setOnClickListener(v -> confirmRemoveEmployee());
         }
     }
     private void confirmRemoveEmployee() {
+        if (!shiftsLoaded) return;
+        if (hasLinkedShifts) {
+            Toast.makeText(requireContext(), R.string.employee_has_shifts, Toast.LENGTH_LONG).show();
+            return;
+        }
         new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.confirm_remove_title)
                 .setMessage(R.string.confirm_remove_message)
@@ -68,6 +85,10 @@ public class EmployeeFormFragment extends Fragment {
                 .show();
     }
     private void removeEmployee() {
+        if (!shiftsLoaded || hasLinkedShifts) {
+            Toast.makeText(requireContext(), R.string.employee_has_shifts, Toast.LENGTH_LONG).show();
+            return;
+        }
         if (repository.delete(employeeId)) {
             Toast.makeText(requireContext(),
                     R.string.employee_removed,
