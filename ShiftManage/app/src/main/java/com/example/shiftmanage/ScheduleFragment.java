@@ -1,3 +1,5 @@
+/* Primary developers: Leo Dang, Kyle Moreira.
+ * Purpose: Browse shifts by date and open the form for a new or selected shift. */
 package com.example.shiftmanage;
 
 import android.os.Bundle;
@@ -40,6 +42,7 @@ public class ScheduleFragment extends Fragment {
     }
 
 
+    /** Observe the selected day and Room results independently so changing either refreshes the shift list. */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);

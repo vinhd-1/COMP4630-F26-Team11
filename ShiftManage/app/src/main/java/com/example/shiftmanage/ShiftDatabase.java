@@ -1,3 +1,5 @@
+/* Primary developers: Kyle Moreira.
+ * Purpose: Provide the shared Room database and executor for shift writes. */
 package com.example.shiftmanage;
 
 import android.content.Context;

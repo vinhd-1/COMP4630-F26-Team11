@@ -1,3 +1,5 @@
+/* Primary developers: Kyle Moreira.
+ * Purpose: Keep the selected schedule date and filter shifts for that day. */
 package com.example.shiftmanage;
 
 import androidx.lifecycle.MutableLiveData;

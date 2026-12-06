@@ -20,7 +20,8 @@ import java.util.Locale;
 import android.text.Editable;
 import android.text.TextWatcher;
 
-/* Primary developers: Leo Dang (original list), Alexi Montesinos (status filters).
+/* Primary developers: Leo Dang (original list), Alexi Montesinos (status filters),
+ * Quang Duong (name search).
  * Purpose: display and filter employees, and navigate to the existing employee form. */
 public class EmployeesFragment extends Fragment {
 
@@ -95,6 +96,7 @@ public class EmployeesFragment extends Fragment {
         statusViewModel.refresh(repository);
     }
 
+    /** Apply the name query to the status-filtered employees and choose the matching empty-state message. */
     private void renderEmployees() {
         List<Employee> employees = statusViewModel.getFilteredEmployees();
 
