@@ -31,6 +31,13 @@ public class Shift {
 
 
 
+    /** Alexi Montesinos: a shift blocks deactivation until its end, including future dates. */
+    public boolean isUpcomingOrOngoing(Calendar now) {
+        String today = toDate(now);
+        return date.compareTo(today) > 0 || (date.equals(today)
+                && endTime.compareTo(toTime(now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE))) > 0);
+    }
+
     // calendar into a yyyy-mm-dd string for the db
     public static String toDate(Calendar c) {
         return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(c.getTime());

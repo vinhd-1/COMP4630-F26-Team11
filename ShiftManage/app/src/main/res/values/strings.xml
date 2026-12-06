@@ -59,4 +59,10 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="employee_has_shifts">This employee has linked shifts. Remove or reassign those shifts before removing the employee.</string>
+    <string name="today_shifts_title">Today’s shifts</string>
+    <string name="loading_shifts">Loading shifts…</string>
+    <string name="dashboard_shift">%1$s — %2$s–%3$s</string>
+    <string name="cannot_deactivate">Cannot deactivate employee</string>
+    <string name="blocking_shift">This employee has a shift on %1$s, %2$s–%3$s. Remove or reassign this shift before deactivating the employee.</string>
+    <string name="checking_employee_shifts">Still checking assigned shifts. Please try saving again in a moment.</string>
 </resources>
