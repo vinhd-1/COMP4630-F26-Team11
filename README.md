@@ -1,16 +1,85 @@
-# ShiftManage
+# ShiftManage — Employee and Shift Scheduler
 
-ShiftManage is Team 11’s Android project for COMP 4630, Fall 2026. The app helps a shift manager keep track of employees and plan work schedules.
+COMP.4630 Mobile App Development I | Fall 2026 | Team 11
 
-## First draft
+ShiftManage is an Android application for small restaurant managers who need to organize employee records and work schedules on one device. Managers can retain records for staff who are temporarily away, assign shifts to active employees, and view daily staffing information without an online account or external data service.
 
-The [first draft](https://github.com/vinhd-1/COMP4630-F26-Team11/tree/feature/shiftmanage-first-version) is ready for teammates to try. In the Employees tab, you can add an employee, edit their role and contact information, and mark them active or inactive. Employee records are saved locally on the device.
+## Current features
 
-The Dashboard and Schedule tabs are in place. Creating and assigning shifts is planned for a future version.
+As of December 6, 2026, the following features are integrated into `main`:
 
-## Run the app
+- **Employees:** add, view, edit and remove employee records; validate required fields; search by name; filter by active or inactive status; confirm removal. Employees with linked shifts cannot be removed until those shifts are handled.
+- **Employee status:** deactivate or reactivate employees. Deactivation is blocked if an employee has a future or ongoing shift. Active status means available for scheduling, not currently clocked in.
+- **Schedule:** select a date and create, edit or delete same-day shifts for active employees. Required fields, dates and start/end time order are validated.
+- **Dashboard:** view total, active and inactive employee counts and today's scheduled shifts with employee names and times.
+- **Local persistence:** employee records use SQLite and shift records use Room; both are stored on the device.
+- **Navigation and state:** one MainActivity hosts the Dashboard, Employees and Schedule fragments using bottom navigation, a toolbar, Navigation UI and View Binding. ViewModels and LiveData help maintain screen state; SavedStateHandle retains the employee status filter. Navigation arguments currently use Bundles.
 
-1. Clone this repository and check out `feature/shiftmanage-first-version`.
-2. Open the `ShiftManage` folder in Android Studio and let Gradle sync.
-3. Select an emulator or connected Android device and run `app`.
-4. Open **Employees** and tap **+** to add your first employee.
+## Team members and responsibilities
+
+| Member | Original responsibility | Contributions documented in GitHub |
+| --- | --- | --- |
+| Leo Dang | Shared models, storage, navigation and state recovery | Initial Android project, three-tab navigation, View Binding, Employee model, SQLite employee storage and repository, employee list/adapter, validated add/edit form, proposal upload and documentation setup. |
+| Quang Duong | Employee records, forms, validation and removal | Employee removal and confirmation, real-time employee name search, initial Honor Statement entry. |
+| Alexi Montesinos | Employee status, filters and dashboard | Status filters, dashboard counts and today's shifts, EmployeeStatusViewModel, linked-shift removal protection, deactivation rules, toolbar navigation fix, branch integration and reported regression testing. |
+| Kyle Moreira | Schedule, shift forms and scheduling validation | Date-based schedule, shift creation/editing/deletion, active employee selection, time validation, Shift model, Room database, DAO, repository and ScheduleViewModel. |
+
+All members share responsibility for integration, testing, the final report, presentation and final build. The table distinguishes the original proposal assignments from actual recorded contributions, including work that crossed task boundaries.
+
+## Architecture
+
+- Java and XML layouts; Android Studio and Gradle.
+- MainActivity, Fragments, Navigation Component and View Binding.
+- EmployeeRepository / EmployeeDatabaseHelper: employee records in SQLite.
+- ShiftRepository / ShiftDao / ShiftDatabase: shift records in Room.
+- EmployeeStatusViewModel and ScheduleViewModel: shared screen data and selected state.
+- LiveData observers: update dashboard, employee and scheduling views as data changes.
+- Minimum Android API level: 24. Compile and target SDK: 37 (as configured in `app/build.gradle.kts`).
+
+## Build and run
+
+1. Clone the repository and check out `main`:
+
+   ```bash
+   git clone https://github.com/vinhd-1/COMP4630-F26-Team11.git
+   cd COMP4630-F26-Team11
+   git checkout main
+   ```
+
+2. Open the `ShiftManage` folder in Android Studio (the folder containing `settings.gradle.kts`).
+3. Install the SDK and compatible Gradle/JDK components requested by Android Studio, then sync Gradle.
+4. Select an emulator or Android device and run the `app` configuration.
+5. Add an active employee in Employees, assign a shift in Schedule, and review the result in Dashboard when the shift is scheduled for today.
+
+No account, API key or paid external service is required by the current implementation.
+
+## Testing and project status
+
+The integrated build and lint checks, unit tests, and emulator workflow tests were reported as passing in [PR #4](https://github.com/vinhd-1/COMP4630-F26-Team11/pull/4), [PR #5](https://github.com/vinhd-1/COMP4630-F26-Team11/pull/5) and [PR #6](https://github.com/vinhd-1/COMP4630-F26-Team11/pull/6). These are teammate-reported results, not a new independent test run for this documentation update.
+
+Before final submission, verify a clean checkout builds, test rotation/app switching and two screen sizes, check the project-specific Honor Statement and developer headers, and confirm that the final ZIP and APK match the repository. Safe Args is not yet applied in the app module; implement it or document an instructor-approved exception.
+
+## Future work / optional extra credit
+
+Overlapping shift detection was proposed as a stretch goal. Weekly scheduled-hours summaries, employee shift history and additional employee search/sort options are possible improvements. These are not claimed as completed or approved for extra credit in this README.
+
+## Development history
+
+See [DevelopmentLog.md](./DevelopmentLog.md) for dated planning, contributions, reported tests, challenges and next steps. The main implementation is recorded in [PR #2](https://github.com/vinhd-1/COMP4630-F26-Team11/pull/2) through [PR #6](https://github.com/vinhd-1/COMP4630-F26-Team11/pull/6).
+
+## External Resources
+
+The project uses local Android storage rather than a third-party data API. The libraries listed below are declared in the project configuration; this list does not imply separate instructor approval.
+
+| Resource | Provider | Documentation | Purpose |
+| --- | --- | --- | --- |
+| AndroidX Navigation (2.8.2) | Google | https://developer.android.com/guide/navigation | Fragment navigation and toolbar/bottom navigation integration |
+| AndroidX Room (2.8.4) | Google | https://developer.android.com/training/data-storage/room | Local shift persistence and observable queries |
+| AndroidX AppCompat | Google | https://developer.android.com/jetpack/androidx/releases/appcompat | Compatible activity and toolbar support |
+| AndroidX Activity | Google | https://developer.android.com/jetpack/androidx/releases/activity | Activity lifecycle and integration |
+| AndroidX ConstraintLayout | Google | https://developer.android.com/develop/ui/views/layout/constraint-layout | Responsive XML layouts |
+| Material Components for Android | Google | https://github.com/material-components/material-components-android | Material input fields, switches and navigation controls |
+| JUnit 4 | JUnit project | https://junit.org/junit4/ | Local unit testing |
+| AndroidX Test / Espresso | Google | https://developer.android.com/training/testing/espresso | Android instrumentation and UI testing |
+
+Standard Android APIs and course techniques include SQLiteOpenHelper, View Binding, Fragments, ViewModel, LiveData and Bundle. Any borrowed code or additional assistance must be acknowledged in the relevant source files in accordance with the course policy. Documentation for this update was drafted with ChatGPT assistance using the project proposal and GitHub history; team members should review it for accuracy before submission.
