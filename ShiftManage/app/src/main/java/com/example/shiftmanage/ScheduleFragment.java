@@ -22,6 +22,10 @@ import androidx.navigation.Navigation;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Primary Developer(s): Kyle Moreira, Leo Dang
+ * Purpose: Fragment that displays the daily shift schedule and handles date navigation.
+ */
 public class ScheduleFragment extends Fragment {
 
     private FragmentScheduleBinding binding;
@@ -121,9 +125,10 @@ public class ScheduleFragment extends Fragment {
     }
 
 
-    // gets the picked date shifts and writes them out numbered, one per line
-    // the dropdown gets the same lines so the numbers match up
-    // nothing that day, show the empty msg and hide the list, dropdown and edit button
+    /**
+     * Retrieves the shifts for the selected date and displays them in a numbered list.
+     * Updates the dropdown menu options to match and toggles visibility of empty states.
+     */
     private void showShifts() {
         dayShifts = scheduleViewModel.shiftsOnDate(allShifts);
         List<String> lines = new ArrayList<>();

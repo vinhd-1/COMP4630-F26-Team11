@@ -17,9 +17,10 @@ import java.util.List;
 import java.util.Calendar;
 import com.example.shiftmanage.databinding.FragmentEmployeeFormBinding;
 
-/* Primary developers: Leo Dang (form), Quang Duong (removal),
- * Alexi Montesinos (linked-shift protection and deactivation checks).
- * Purpose: edit employee records while preserving scheduling constraints. */
+/**
+ * Primary Developer(s): Leo Dang, Quang Duong, Alexi Montesinos
+ * Purpose: Edits employee records while preserving scheduling constraints.
+ */
 public class EmployeeFormFragment extends Fragment {
 
     private FragmentEmployeeFormBinding binding;
@@ -78,6 +79,10 @@ public class EmployeeFormFragment extends Fragment {
             binding.buttonRemove.setOnClickListener(v -> confirmRemoveEmployee());
         }
     }
+    /**
+     * Displays a confirmation dialog before deleting an employee.
+     * Blocks deletion and shows a warning if the employee still has assigned shifts.
+     */
     private void confirmRemoveEmployee() {
         if (!shiftsLoaded) return;
         if (hasLinkedShifts) {
@@ -93,6 +98,10 @@ public class EmployeeFormFragment extends Fragment {
                 })
                 .show();
     }
+    /**
+     * Deletes the employee from the repository if there are no linked shifts.
+     * Shows a confirmation or error message based on the result.
+     */
     private void removeEmployee() {
         if (!shiftsLoaded || hasLinkedShifts) {
             Toast.makeText(requireContext(), R.string.employee_has_shifts, Toast.LENGTH_LONG).show();
@@ -111,6 +120,10 @@ public class EmployeeFormFragment extends Fragment {
         }
     }
 
+    /**
+     * Validates input fields and saves the employee data to the repository.
+     * Prevents deactivation if the employee has upcoming or ongoing shifts.
+     */
     private void saveEmployee() {
         String name = binding.editName.getText() != null ? binding.editName.getText().toString().trim() : "";
         String role = binding.editRole.getText() != null ? binding.editRole.getText().toString().trim() : "";

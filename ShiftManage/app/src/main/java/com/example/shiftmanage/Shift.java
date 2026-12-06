@@ -7,9 +7,10 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
 
-// shift class, store id, employeeId, date, startTime, endTime
-// room turns this into shift_table, one row per shift
-// date saved as yyyy-MM-dd and times as HH:mm
+/**
+ * Primary Developer(s): Alexi Montesinos, Kyle Moreira
+ * Purpose: Room entity representing a work shift, storing employee assignment and time boundaries.
+ */
 @Entity(tableName = "shift_table")
 public class Shift {
     // null till room gives it an id the first time its inserted
@@ -23,8 +24,11 @@ public class Shift {
     public String startTime = "";
     @ColumnInfo(name = "end_time")
     public String endTime = "";
-    // true only if end comes after start, shifts are same day only
-    // comparing the strings works since hh:mm is always 2 digits each
+    /**
+     * Checks if the shift's end time is strictly after its start time.
+     * Relies on standard HH:mm string comparison.
+     * @return true if end time comes after start time, false otherwise
+     */
     public boolean endsAfterStart() {
         return endTime.compareTo(startTime) > 0;
     }
@@ -38,13 +42,21 @@ public class Shift {
                 && endTime.compareTo(toTime(now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE))) > 0);
     }
 
-    // calendar into a yyyy-mm-dd string for the db
+    /**
+     * Formats a Calendar instance into a yyyy-MM-dd string suitable for the database.
+     * @param c the Calendar to format
+     * @return the formatted date string
+     */
     public static String toDate(Calendar c) {
         return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(c.getTime());
     }
 
-    // opposite of toDate, yyyy-MM-dd string back into a calendar
-    // if it cant be read just give back today
+    /**
+     * Parses a yyyy-MM-dd string into a Calendar instance.
+     * Falls back to the current date if parsing fails.
+     * @param date the date string to parse
+     * @return the corresponding Calendar instance
+     */
     public static Calendar toCal(String date) {
         Calendar c = Calendar.getInstance();
         if (!isDate(date)) {
@@ -58,8 +70,11 @@ public class Shift {
         return c;
     }
 
-    //check its exactly yyyy-mM-dd and a real day
-    // setLenient false makes stuff like 2026-02-30 fail instead of rolling into march
+    /**
+     * Validates that a string is a properly formatted and real yyyy-MM-dd date.
+     * @param date the date string to check
+     * @return true if valid, false otherwise
+     */
     public static boolean isDate(String date) {
         if (date == null || !date.matches("\\d{4}-\\d{2}-\\d{2}")) {
             return false;

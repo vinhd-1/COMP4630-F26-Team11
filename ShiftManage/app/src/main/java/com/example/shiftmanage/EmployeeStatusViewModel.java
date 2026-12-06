@@ -7,9 +7,11 @@ import androidx.lifecycle.ViewModel;
 import java.util.ArrayList;
 import java.util.List;
 
-/* Primary developer: Alexi Montesinos.
- * Purpose: share employee snapshots and retain the selected status filter.
- * Existing SQLite storage remains owned by EmployeeRepository. */
+/**
+ * Primary Developer(s): Alexi Montesinos
+ * Purpose: Shares employee snapshots and retains the selected status filter.
+ * Existing SQLite storage remains owned by EmployeeRepository.
+ */
 public class EmployeeStatusViewModel extends ViewModel {
     public enum Filter { ALL, ACTIVE, INACTIVE }
     private static final String FILTER_KEY = "employee_status_filter";
@@ -34,6 +36,10 @@ public class EmployeeStatusViewModel extends ViewModel {
         employees.setValue(repository.getAll());
     }
 
+    /**
+     * Applies the current status filter to the list of employees.
+     * @return A filtered list of employees matching the selected criteria.
+     */
     public List<Employee> getFilteredEmployees() {
         List<Employee> result = new ArrayList<>();
         List<Employee> current = employees.getValue();

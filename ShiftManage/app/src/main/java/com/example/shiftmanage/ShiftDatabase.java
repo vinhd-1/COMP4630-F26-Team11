@@ -7,8 +7,11 @@ import androidx.room.RoomDatabase;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-// shift database, room db that holds shift_table
-
+/**
+ * Primary Developer(s): Kyle Moreira
+ * Purpose: Room database configuration that holds the shift_table.
+ * Provides an ExecutorService for running background operations.
+ */
 @Database(entities = {Shift.class}, version = 1, exportSchema = false)
 public abstract class ShiftDatabase extends RoomDatabase {
     public abstract ShiftDao shiftDao();
@@ -18,8 +21,12 @@ public abstract class ShiftDatabase extends RoomDatabase {
     static final ExecutorService databaseWriteExecutor =
             Executors.newFixedThreadPool(NUMBER_OF_THREADS);
 
-    // makes the db the first time, after that just hands back the same one
-    // synchronized so 2 screens cant both make one at the same time
+    /**
+     * Gets the singleton instance of the ShiftDatabase.
+     * Instantiates the database on the first call in a thread-safe manner.
+     * @param context the application context
+     * @return the database instance
+     */
     static ShiftDatabase getDatabase(final Context context) {
         if (INSTANCE == null) {
             synchronized (ShiftDatabase.class) {

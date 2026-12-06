@@ -6,12 +6,17 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
-//store the picked date as yyyy-mm-dd, starts on today
-// shared w the activity so the date stays when rotating, switching tabs, or going to the form and back
+/**
+ * Primary Developer(s): Kyle Moreira
+ * Purpose: Manages the currently selected date and filters shifts for the schedule view.
+ * Shared with the activity so the selected date survives rotation and tab switching.
+ */
 public class ScheduleViewModel extends ViewModel {
     final MutableLiveData<String> date = new MutableLiveData<>(Shift.toDate(Calendar.getInstance()));
-    // n is -1 or 1, moves the picked date back or forward a day
-    // calendar handles rolling over months and years
+    /**
+     * Adjusts the currently selected date by a given number of days.
+     * @param n the number of days to move (e.g., -1 for previous day, 1 for next day)
+     */
     public void moveDay(int n) {
         Calendar c = Shift.toCal(date.getValue());
         c.add(Calendar.DAY_OF_MONTH, n);
@@ -20,16 +25,23 @@ public class ScheduleViewModel extends ViewModel {
 
 
 
-    // only switches if its a real date and not the one already picked
-    // so half typed dates get ignored and the text watcher doesnt loop
+    /**
+     * Updates the selected date if it is valid and different from the current date.
+     * Prevents text watcher loops on partially typed dates.
+     * @param d the new date string in yyyy-MM-dd format
+     */
     public void pickDate(String d) {
         if (Shift.isDate(d) && !d.equals(date.getValue())) {
             date.setValue(d);
         }
     }
 
-    // goes through every shift and only keeps the ones on the picked date
-    // the list from room is already sorted by date then start time so these stay in order
+    /**
+     * Filters a list of shifts, returning only those that occur on the currently selected date.
+     * Assumes the input list is already sorted by date and start time.
+     * @param all the full list of shifts to filter
+     * @return a list of shifts on the selected date
+     */
     public List<Shift> shiftsOnDate(List<Shift> all) {
         List<Shift> list = new ArrayList<>();
         for (Shift s : all) {

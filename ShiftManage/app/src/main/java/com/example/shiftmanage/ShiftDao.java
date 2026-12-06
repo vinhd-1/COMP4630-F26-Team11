@@ -10,8 +10,11 @@ import androidx.room.Query;
 import androidx.room.Update;
 import java.util.List;
 
-// shift dao, all the add, edit, delete and get stuff for shift_table
-// the gets come back as LiveData so whatever is observing updates on its own when the table changes
+/**
+ * Primary Developer(s): Kyle Moreira
+ * Purpose: Data Access Object for Room database operations on the shift_table.
+ * Read queries return LiveData for automatic UI updates when the table changes.
+ */
 @Dao
 public interface ShiftDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)

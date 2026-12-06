@@ -19,9 +19,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A simple {@link Fragment} subclass.
- * Use the {@link ShiftFormFragment#newInstance} factory method to
- * create an instance of this fragment.
+ * Primary Developer(s): Kyle Moreira
+ * Purpose: Fragment that provides a form for creating and editing shifts.
  */
 public class ShiftFormFragment extends Fragment {
     //fragment initialization params
@@ -151,9 +150,11 @@ public class ShiftFormFragment extends Fragment {
         bind.bDel.setOnClickListener(clickedView -> delete());
     }
 
-    // puts a saved shift in the form, finds its spot in each dropdown
-    // +1 everywhere cause spot 0 is the pick prompt
-    // if the employee isnt active anymore theyre not in the list so it stays on the prompt
+    /**
+     * Populates the form fields using data from an existing Shift.
+     * Selects the correct dropdown indices or defaults to the prompt if data is unavailable.
+     * @param s the Shift object to display
+     */
     private void fillForm(Shift s) {
         for (int i = 0; i < active.size(); i++) {
             if (active.get(i).getId() == s.employeeId) {
@@ -165,8 +166,10 @@ public class ShiftFormFragment extends Fragment {
         bind.spEnd.setSelection(times.indexOf(s.endTime) + 1);
     }
 
-    // checks every field and adds a msg to errs for each problem
-    // employee, date, start and end all have to be picked, and end has to be after start
+    /**
+     * Validates all form inputs and displays error messages if necessary.
+     * Saves the shift if validation passes and returns to the schedule screen.
+     */
     private void save() {
         Log.d("--DEBUG--", "SAVE BUTTON");
         int empPos = bind.spEmp.getSelectedItemPosition();
@@ -224,8 +227,9 @@ public class ShiftFormFragment extends Fragment {
         Navigation.findNavController(bind.getRoot()).navigateUp();
     }
 
-    // only shows when editing, deletes this shift and goes back to the schedule
-    // room only needs the id to delete it
+    /**
+     * Deletes the currently edited shift from the database and returns to the schedule screen.
+     */
     private void delete() {
         Log.d("--DEBUG--", "DELETE BUTTON: " + shiftId);
         Shift s = new Shift();

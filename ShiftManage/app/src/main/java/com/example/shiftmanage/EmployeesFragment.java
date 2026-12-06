@@ -20,8 +20,10 @@ import java.util.Locale;
 import android.text.Editable;
 import android.text.TextWatcher;
 
-/* Primary developers: Leo Dang (original list), Alexi Montesinos (status filters).
- * Purpose: display and filter employees, and navigate to the existing employee form. */
+/**
+ * Primary Developer(s): Quang Duong, Alexi Montesinos, Leo Dang
+ * Purpose: Displays and filters employees, and handles navigation to the employee form.
+ */
 public class EmployeesFragment extends Fragment {
 
     private FragmentEmployeesBinding binding;
@@ -95,6 +97,10 @@ public class EmployeesFragment extends Fragment {
         statusViewModel.refresh(repository);
     }
 
+    /**
+     * Filters the employee list based on the active status filter and search query.
+     * Updates the RecyclerView or shows an empty state message if no results match.
+     */
     private void renderEmployees() {
         List<Employee> employees = statusViewModel.getFilteredEmployees();
 

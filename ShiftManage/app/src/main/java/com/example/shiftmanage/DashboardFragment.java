@@ -15,8 +15,10 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import com.example.shiftmanage.databinding.FragmentDashboardBinding;
 
-/* Primary developers: Leo Dang (original screen), Alexi Montesinos (employee summary).
- * Purpose: show employee counts and today's locally stored shifts. */
+/**
+ * Primary Developer(s): Leo Dang, Alexi Montesinos
+ * Purpose: Shows employee counts and today's locally stored shifts on the dashboard.
+ */
 public class DashboardFragment extends Fragment {
     private FragmentDashboardBinding binding;
     private EmployeeStatusViewModel statusViewModel;
@@ -68,7 +70,10 @@ public class DashboardFragment extends Fragment {
         handler.post(refreshDate);
     }
 
-    /** Refresh the date on return and each minute so a foreground dashboard follows midnight. */
+    /**
+     * Refreshes the date and currently displayed shifts.
+     * Called on return and each minute so a foreground dashboard follows midnight.
+     */
     private void renderShifts() {
         if (binding == null || repository == null) return;
         String today = Shift.toDate(Calendar.getInstance());

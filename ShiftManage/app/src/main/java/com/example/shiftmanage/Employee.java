@@ -1,5 +1,9 @@
 package com.example.shiftmanage;
 
+/**
+ * Primary Developer(s): Leo Dang
+ * Purpose: Represents an Employee entity with basic information and status.
+ */
 public class Employee {
     private long id;
     private String name;
