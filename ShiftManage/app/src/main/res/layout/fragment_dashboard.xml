@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Primary developer: Alexi Montesinos. Purpose: responsive employee status summary. -->
+<!-- Primary developers: Leo Dang, Alexi Montesinos.
+     Purpose: Show employee counts and today’s scheduled shifts. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:fillViewport="true">
