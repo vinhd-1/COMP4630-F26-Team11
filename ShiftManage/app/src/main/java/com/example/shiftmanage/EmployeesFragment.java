@@ -15,6 +15,10 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.example.shiftmanage.databinding.FragmentEmployeesBinding;
 
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Locale;
+import android.text.Editable;
+import android.text.TextWatcher;
 
 /* Primary developers: Leo Dang (original list), Alexi Montesinos (status filters).
  * Purpose: display and filter employees, and navigate to the existing employee form. */
@@ -46,6 +50,22 @@ public class EmployeesFragment extends Fragment {
 
         binding.recyclerEmployees.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.recyclerEmployees.setAdapter(adapter);
+        binding.editSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start,
+                                          int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start,
+                                      int before, int count) {
+                renderEmployees();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
 
         statusViewModel.getEmployees().observe(getViewLifecycleOwner(), employees -> renderEmployees());
         statusViewModel.getFilter().observe(getViewLifecycleOwner(), filter -> {
@@ -77,15 +97,34 @@ public class EmployeesFragment extends Fragment {
 
     private void renderEmployees() {
         List<Employee> employees = statusViewModel.getFilteredEmployees();
-        adapter.setEmployees(employees);
+
+        String query = binding.editSearch.getText() != null
+                ? binding.editSearch.getText().toString().trim().toLowerCase(Locale.ROOT)
+                : "";
+
+        List<Employee> results = new ArrayList<>();
+
+        for (Employee employee : employees) {
+            if (employee.getName().toLowerCase(Locale.ROOT).contains(query)) {
+                results.add(employee);
+            }
+        }
+
+        adapter.setEmployees(results);
+
         int emptyMessage = R.string.empty_employees;
-        if (statusViewModel.getSelectedFilter() == EmployeeStatusViewModel.Filter.ACTIVE) {
+
+        if (!query.isEmpty()) {
+            emptyMessage = R.string.empty_search_employees;
+        } else if (statusViewModel.getSelectedFilter() == EmployeeStatusViewModel.Filter.ACTIVE) {
             emptyMessage = R.string.empty_active_employees;
         } else if (statusViewModel.getSelectedFilter() == EmployeeStatusViewModel.Filter.INACTIVE) {
             emptyMessage = R.string.empty_inactive_employees;
         }
+
         binding.textEmployees.setText(emptyMessage);
-        if (employees.isEmpty()) {
+
+        if (results.isEmpty()) {
             binding.textEmployees.setVisibility(View.VISIBLE);
             binding.recyclerEmployees.setVisibility(View.GONE);
         } else {

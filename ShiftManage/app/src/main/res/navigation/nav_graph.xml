@@ -36,5 +36,26 @@
         android:id="@+id/navigation_schedule"
         android:name="com.example.shiftmanage.ScheduleFragment"
         android:label="@string/title_schedule"
-        tools:layout="@layout/fragment_schedule" />
+        tools:layout="@layout/fragment_schedule">
+        <!-- schedule to shift form, used by both add and edit -->
+        <action
+            android:id="@+id/s_to_sf"
+            app:destination="@id/sf_frag" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/sf_frag"
+        android:name="com.example.shiftmanage.ShiftFormFragment"
+        android:label="@string/l_add_shift"
+        tools:layout="@layout/fragment_shift_form">
+        <!-- shiftId -1 means a new shift, date is the date the new one starts on -->
+        <argument
+            android:name="shiftId"
+            app:argType="long"
+            android:defaultValue="-1L" />
+        <argument
+            android:name="date"
+            app:argType="string"
+            android:defaultValue="" />
+    </fragment>
 </navigation>

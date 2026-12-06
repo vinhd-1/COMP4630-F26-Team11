@@ -10,7 +10,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 import androidx.appcompat.app.AppCompatActivity;
-
+import androidx.appcompat.app.AlertDialog;
+import android.widget.Toast;
 import com.example.shiftmanage.databinding.FragmentEmployeeFormBinding;
 
 public class EmployeeFormFragment extends Fragment {
@@ -18,11 +19,15 @@ public class EmployeeFormFragment extends Fragment {
     private FragmentEmployeeFormBinding binding;
     private EmployeeRepository repository;
     private long employeeId = -1;
+    private boolean shiftsLoaded;
+    private boolean hasLinkedShifts;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         binding = FragmentEmployeeFormBinding.inflate(inflater, container, false);
+        shiftsLoaded = false;
+        hasLinkedShifts = false;
         return binding.getRoot();
     }
 
@@ -51,6 +56,50 @@ public class EmployeeFormFragment extends Fragment {
         }
 
         binding.buttonSave.setOnClickListener(v -> saveEmployee());
+        if (employeeId != -1) {
+            binding.buttonRemove.setVisibility(View.VISIBLE);
+            binding.buttonRemove.setEnabled(false);
+            // Check the Room shift store before allowing removal from the employee store.
+            new ShiftRepository(requireContext()).getByEmployee(employeeId)
+                    .observe(getViewLifecycleOwner(), shifts -> {
+                        shiftsLoaded = true;
+                        hasLinkedShifts = shifts != null && !shifts.isEmpty();
+                        binding.buttonRemove.setEnabled(true);
+                    });
+            binding.buttonRemove.setOnClickListener(v -> confirmRemoveEmployee());
+        }
+    }
+    private void confirmRemoveEmployee() {
+        if (!shiftsLoaded) return;
+        if (hasLinkedShifts) {
+            Toast.makeText(requireContext(), R.string.employee_has_shifts, Toast.LENGTH_LONG).show();
+            return;
+        }
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.confirm_remove_title)
+                .setMessage(R.string.confirm_remove_message)
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton(R.string.action_remove, (dialog, which) -> {
+                    removeEmployee();
+                })
+                .show();
+    }
+    private void removeEmployee() {
+        if (!shiftsLoaded || hasLinkedShifts) {
+            Toast.makeText(requireContext(), R.string.employee_has_shifts, Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (repository.delete(employeeId)) {
+            Toast.makeText(requireContext(),
+                    R.string.employee_removed,
+                    Toast.LENGTH_SHORT).show();
+
+            Navigation.findNavController(binding.getRoot()).navigateUp();
+        } else {
+            Toast.makeText(requireContext(),
+                    R.string.error_remove_employee,
+                    Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void saveEmployee() {

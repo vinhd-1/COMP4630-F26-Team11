@@ -1,0 +1,35 @@
+package com.example.shiftmanage;
+
+import android.content.Context;
+import androidx.room.Database;
+import androidx.room.Room;
+import androidx.room.RoomDatabase;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+// shift database, room db that holds shift_table
+
+@Database(entities = {Shift.class}, version = 1, exportSchema = false)
+public abstract class ShiftDatabase extends RoomDatabase {
+    public abstract ShiftDao shiftDao();
+    private static volatile ShiftDatabase INSTANCE;
+    private static final int NUMBER_OF_THREADS = 4;
+    // background threads for inserts, updates and deletes so the ui doesnt freeze
+    static final ExecutorService databaseWriteExecutor =
+            Executors.newFixedThreadPool(NUMBER_OF_THREADS);
+
+    // makes the db the first time, after that just hands back the same one
+    // synchronized so 2 screens cant both make one at the same time
+    static ShiftDatabase getDatabase(final Context context) {
+        if (INSTANCE == null) {
+            synchronized (ShiftDatabase.class) {
+                if (INSTANCE == null) {
+                    INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
+                                    ShiftDatabase.class, "shift_database")
+                            .build();
+                }
+            }
+        }
+        return INSTANCE;
+    }
+}
