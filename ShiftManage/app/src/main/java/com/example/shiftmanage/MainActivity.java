@@ -1,23 +1,51 @@
+/***********************************************
+ Project Team: Leo Dang, Quang Duong,
+ Alexi Montesinos, Kyle Moreira
+
+ Primary Developer(s): Leo Dang, Alexi Montesinos, Quang Duong, Kyle Moreira
+ Date: 12/06/2026
+
+ Purpose: Hosts the application's fragments,
+ configures bottom navigation and toolbar,
+ and handles navigation between screens.
+
+ External APIs/Libraries:
+ AndroidX Navigation, Google
+ https://developer.android.com/guide/navigation
+ Used for fragment and toolbar navigation.
+
+ External Code References:
+ None
+
+ Sources of Help: COMP.4630 course materials
+ Android Developer documentation
+ ***********************************************/
+
 /*
 Mobile App Development I -- COMP.4630 Honor Statement
-The practice of good ethical behavior is essential for maintaining
-good order in the classroom, providing an enriching learning
-experience for students, and training as a practicing computing
-professional upon graduation. This practice is manifested in the
-University's Academic Integrity policy. Students are expected to
-strictly avoid academic dishonesty and adhere to the Academic
-Integrity policy as outlined in the course catalog. Violations will be
-dealt with as outlined therein. All programming assignments in this
-class are to be done by the student alone unless otherwise specified.
-No outside help is permitted except the instructor and approved
-tutors.
-I certify that the work submitted with this assignment is mine and was
-generated in a manner consistent with this document, the course
-academic policy on the course website on Canvas, and the UMass Lowell
-academic code.
+
+The practice of good ethical behavior is essential for maintaining good order
+in the classroom, providing an enriching learning experience for students, and
+training as a practicing computing professional upon graduation. This practice
+is manifested in the University's Academic Integrity policy. Students are
+expected to strictly avoid academic dishonesty and adhere to the Academic
+Integrity policy as outlined in the course catalog. Violations will be dealt
+with as outlined therein. For this team project, your team must complete the
+app’s core design and implementation. Instructor-approved data APIs may supply
+external information, but must not replace the team’s own development of major
+features. External resources and assistance must be acknowledged as required by
+these instructions. Unauthorized assistance and presenting others’ work as your
+own are prohibited.
+
+I certify that the work submitted by our team is our own, except for approved
+and properly acknowledged external resources, and was completed in a manner
+consistent with this document, the course Academic Integrity Policy on Canvas,
+and the UMass Lowell Academic Integrity Policy.
+
 Date: 12/4/2026
 Name: Quang Duong, Leo Dang, Montesinos Alexi,Kyle Moreira
 */
+
 package com.example.shiftmanage;
 
 import android.os.Bundle;
