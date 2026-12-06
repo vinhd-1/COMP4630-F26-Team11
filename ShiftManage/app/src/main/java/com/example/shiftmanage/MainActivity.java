@@ -35,6 +35,8 @@ import androidx.navigation.ui.NavigationUI;
 import com.example.shiftmanage.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
+    private NavController navController;
+    private AppBarConfiguration appBarConfiguration;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,8 +50,8 @@ public class MainActivity extends AppCompatActivity {
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.nav_host_fragment_activity_main);
         if (navHostFragment != null) {
-            NavController navController = navHostFragment.getNavController();
-            AppBarConfiguration appBarConfiguration = new AppBarConfiguration.Builder(
+            navController = navHostFragment.getNavController();
+            appBarConfiguration = new AppBarConfiguration.Builder(
                     R.id.navigation_dashboard, R.id.navigation_employees, R.id.navigation_schedule)
                     .build();
             NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
@@ -61,5 +63,12 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        return (navController != null
+                && NavigationUI.navigateUp(navController, appBarConfiguration))
+                || super.onSupportNavigateUp();
     }
 }
