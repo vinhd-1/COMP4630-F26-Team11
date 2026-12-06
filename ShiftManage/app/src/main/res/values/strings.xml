@@ -1,3 +1,5 @@
+<!-- Primary developers: Leo Dang, Alexi Montesinos, Quang Duong, Kyle Moreira.
+     Purpose: Supply shared text and format strings for the employee, dashboard and shift screens. -->
 <resources>
     <string name="app_name">ShiftManage</string>
     <string name="title_dashboard">Dashboard</string>
