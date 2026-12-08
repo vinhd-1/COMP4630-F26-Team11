@@ -104,9 +104,9 @@ public class ScheduleFragment extends Fragment {
         // opens a blank form w the picked date already filled in
         binding.bAdd.setOnClickListener(clickedView -> {
             Log.d("--DEBUG--", "ADD SHIFT BUTTON: " + scheduleViewModel.date.getValue());
-            Bundle bundle = new Bundle();
-            bundle.putString("date", scheduleViewModel.date.getValue());
-            Navigation.findNavController(clickedView).navigate(R.id.s_to_sf, bundle);
+            ScheduleFragmentDirections.SToSf action = ScheduleFragmentDirections.sToSf();
+            action.setDate(scheduleViewModel.date.getValue());
+            Navigation.findNavController(clickedView).navigate(action);
         });
 
         // opens the form w whatever shift is picked in the dropdown
@@ -117,9 +117,9 @@ public class ScheduleFragment extends Fragment {
             }
             Shift s = dayShifts.get(pos);
             Log.d("--DEBUG--", "EDIT SHIFT BUTTON: " + s.id);
-            Bundle bundle = new Bundle();
-            bundle.putLong("shiftId", s.id);
-            Navigation.findNavController(clickedView).navigate(R.id.s_to_sf, bundle);
+            ScheduleFragmentDirections.SToSf action = ScheduleFragmentDirections.sToSf();
+            action.setShiftId(s.id);
+            Navigation.findNavController(clickedView).navigate(action);
         });
     }
 
