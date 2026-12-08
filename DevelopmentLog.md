@@ -58,16 +58,13 @@ Early entries are retrospective. Where a weekly plan is unavailable, next steps 
 - **Challenges:** Integration required resolving `strings.xml` conflicts and coordinating two separate local data stores. Linked-shift deletion and deactivation checks were added to protect employee/shift consistency. Documentation still required synchronization with the integrated app. Safe Args is not yet applied in the app module; source headers and the team-specific Honor Statement need review.
 - **Next steps:** Review the updated README and log; confirm all members' earlier weekly contributions; complete final compliance checks; test clean checkout, app switching, rotation and two screen sizes; prepare presentation/report and matching ZIP/APK. Optional extra-credit features (including overlapping shift detection) should only be recorded as completed after implementation and testing.
 
-## Planned week of December 7–10, 2026
+## Week of December 7–10, 2026
 
-Not yet a completed weekly entry. The following are planned actions:
+### December 7 — Documentation and Navigation Upgrades
 
-- All members: final regression testing, demo rehearsal, individual contribution review, presentation and final report.
-- Confirm the presentation session (December 8 or 10) and submit the presentation PDF at least one day beforehand.
-- Complete the final repository, Android Studio ZIP, APK and report by December 10 at 11:59 PM.
-- Each member: complete the individual peer evaluation by December 11 at 11:59 PM.
-
-Add dated results once these actions are completed.
+- **Documentation:** Completed remaining source code documentation requirements (Manifest/XML headers, formal Javadocs) and preserved the team Honor Statement and external references (PR #10).
+- **Leo:** Implemented Java Navigation Safe Args for employee and shift screens, upgrading Navigation to version 2.9.6 while preserving the Java/XML codebase (PR #11). Validated Safe Args with 14 successful manual navigation tests, 5 regression tests, 2 unit tests, successful debug build, and clean lint results.
+- **Next steps:** All members: final regression testing, demo rehearsal, individual contribution review, presentation and final report. Confirm the presentation session (December 8 or 10) and submit the presentation PDF at least one day beforehand. Complete the final repository, Android Studio ZIP, APK and report by December 10 at 11:59 PM. Each member: complete the individual peer evaluation by December 11 at 11:59 PM.
 
 ---
 
