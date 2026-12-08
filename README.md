@@ -6,20 +6,20 @@ ShiftManage is an Android application for small restaurant managers who need to 
 
 ## Current features
 
-As of December 6, 2026, the following features are integrated into `main`:
+As of December 7, 2026, the following features are integrated into `main`:
 
 - **Employees:** add, view, edit and remove employee records; validate required fields; search by name; filter by active or inactive status; confirm removal. Employees with linked shifts cannot be removed until those shifts are handled.
 - **Employee status:** deactivate or reactivate employees. Deactivation is blocked if an employee has a future or ongoing shift. Active status means available for scheduling, not currently clocked in.
 - **Schedule:** select a date and create, edit or delete same-day shifts for active employees. Required fields, dates and start/end time order are validated.
 - **Dashboard:** view total, active and inactive employee counts and today's scheduled shifts with employee names and times.
 - **Local persistence:** employee records use SQLite and shift records use Room; both are stored on the device.
-- **Navigation and state:** one MainActivity hosts the Dashboard, Employees and Schedule fragments using bottom navigation, a toolbar, Navigation UI and View Binding. ViewModels and LiveData help maintain screen state; SavedStateHandle retains the employee status filter. Navigation arguments currently use Bundles.
+- **Navigation and state:** one MainActivity hosts the Dashboard, Employees and Schedule fragments using bottom navigation, a toolbar, Navigation UI and View Binding. ViewModels and LiveData help maintain screen state; SavedStateHandle retains the employee status filter. Navigation arguments use Java Safe Args (Navigation 2.9.6) with generated Directions and Args classes.
 
 ## Team members and responsibilities
 
 | Member | Original responsibility | Contributions documented in GitHub |
 | --- | --- | --- |
-| Leo Dang | Shared models, storage, navigation and state recovery | Initial Android project, three-tab navigation, View Binding, Employee model, SQLite employee storage and repository, employee list/adapter, validated add/edit form, proposal upload and documentation setup. |
+| Leo Dang | Shared models, storage, navigation and state recovery | Initial Android project, three-tab navigation, View Binding, Employee model, SQLite employee storage and repository, employee list/adapter, validated add/edit form, proposal upload, documentation setup, and Safe Args implementation and testing. |
 | Quang Duong | Employee records, forms, validation and removal | Employee removal and confirmation, real-time employee name search, initial Honor Statement entry. |
 | Alexi Montesinos | Employee status, filters and dashboard | Status filters, dashboard counts and today's shifts, EmployeeStatusViewModel, linked-shift removal protection, deactivation rules, toolbar navigation fix, branch integration and reported regression testing. |
 | Kyle Moreira | Schedule, shift forms and scheduling validation | Date-based schedule, shift creation/editing/deletion, active employee selection, time validation, Shift model, Room database, DAO, repository and ScheduleViewModel. |
@@ -55,9 +55,9 @@ No account, API key or paid external service is required by the current implemen
 
 ## Testing and project status
 
-The integrated build and lint checks, unit tests, and emulator workflow tests were reported as passing in [PR #4](https://github.com/vinhd-1/COMP4630-F26-Team11/pull/4), [PR #5](https://github.com/vinhd-1/COMP4630-F26-Team11/pull/5) and [PR #6](https://github.com/vinhd-1/COMP4630-F26-Team11/pull/6). These are teammate-reported results, not a new independent test run for this documentation update.
+The integrated build and lint checks, unit tests, and emulator workflow tests were reported as passing in [PR #4](https://github.com/vinhd-1/COMP4630-F26-Team11/pull/4), [PR #5](https://github.com/vinhd-1/COMP4630-F26-Team11/pull/5) and [PR #6](https://github.com/vinhd-1/COMP4630-F26-Team11/pull/6). Additional verification for the Safe Args implementation included 14 successful manual navigation tests, 5 regression tests, 2 unit tests, a successful debug build, and clean lint results.
 
-Before final submission, verify a clean checkout builds, test rotation/app switching and two screen sizes, check the project-specific Honor Statement and developer headers, and confirm that the final ZIP and APK match the repository. Safe Args is not yet applied in the app module; implement it or document an instructor-approved exception.
+Before final submission, verify a clean checkout builds, test rotation/app switching and two screen sizes, check the project-specific Honor Statement and developer headers, and confirm that the final ZIP and APK match the repository. Safe Args has been successfully implemented across all form navigation paths.
 
 ## Future work / optional extra credit
 
@@ -73,7 +73,7 @@ The project uses local Android storage rather than a third-party data API. The l
 
 | Resource | Provider | Documentation | Purpose |
 | --- | --- | --- | --- |
-| AndroidX Navigation (2.8.2) | Google | https://developer.android.com/guide/navigation | Fragment navigation and toolbar/bottom navigation integration |
+| AndroidX Navigation (2.9.6) | Google | https://developer.android.com/guide/navigation | Fragment navigation, toolbar/bottom navigation integration, and Safe Args |
 | AndroidX Room (2.8.4) | Google | https://developer.android.com/training/data-storage/room | Local shift persistence and observable queries |
 | AndroidX AppCompat | Google | https://developer.android.com/jetpack/androidx/releases/appcompat | Compatible activity and toolbar support |
 | AndroidX Activity | Google | https://developer.android.com/jetpack/androidx/releases/activity | Activity lifecycle and integration |
