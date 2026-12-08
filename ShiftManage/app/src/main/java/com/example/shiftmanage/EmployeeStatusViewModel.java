@@ -34,6 +34,7 @@ public class EmployeeStatusViewModel extends ViewModel {
         employees.setValue(repository.getAll());
     }
 
+    /** Select employees from the current snapshot using the retained All, Active or Inactive filter. */
     public List<Employee> getFilteredEmployees() {
         List<Employee> result = new ArrayList<>();
         List<Employee> current = employees.getValue();

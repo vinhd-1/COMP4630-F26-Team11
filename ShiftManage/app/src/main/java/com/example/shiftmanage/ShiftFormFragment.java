@@ -1,3 +1,5 @@
+/* Primary developers: Kyle Moreira.
+ * Purpose: Create, edit and delete shifts using the active employee roster. */
 package com.example.shiftmanage;
 
 import android.os.Bundle;
@@ -18,11 +20,6 @@ import com.example.shiftmanage.databinding.FragmentShiftFormBinding;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link ShiftFormFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class ShiftFormFragment extends Fragment {
     //fragment initialization params
     private static final String ARG_PARAM1 = "param1";
@@ -72,6 +69,7 @@ public class ShiftFormFragment extends Fragment {
         return bind.getRoot();
     }
 
+    /** Build the active-employee and half-hour choices. On first entry, seed a new date or observe the shift identified by shiftId. */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);

@@ -1,3 +1,5 @@
+/* Primary developers: Leo Dang.
+ * Purpose: Bind employee rows and deliver the tapped employee to the roster screen. */
 package com.example.shiftmanage;
 
 import android.view.LayoutInflater;
@@ -55,6 +57,7 @@ public class EmployeeAdapter extends RecyclerView.Adapter<EmployeeAdapter.Employ
             this.binding = binding;
         }
 
+        /** Display this employee and pass the same record to the listener when the row is tapped. */
         public void bind(Employee employee, OnEmployeeClickListener listener) {
             binding.textEmployeeName.setText(employee.getName());
             binding.textEmployeeRole.setText(employee.getRole());

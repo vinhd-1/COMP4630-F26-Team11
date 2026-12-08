@@ -39,6 +39,7 @@ public class EmployeeFormFragment extends Fragment {
         return binding.getRoot();
     }
 
+    /** Load existing values on first entry and observe linked shifts before enabling removal. */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -78,6 +79,7 @@ public class EmployeeFormFragment extends Fragment {
             binding.buttonRemove.setOnClickListener(v -> confirmRemoveEmployee());
         }
     }
+    /** Check the latest observed shift state before asking for confirmation. */
     private void confirmRemoveEmployee() {
         if (!shiftsLoaded) return;
         if (hasLinkedShifts) {
@@ -93,6 +95,7 @@ public class EmployeeFormFragment extends Fragment {
                 })
                 .show();
     }
+    /** Check the observed links again after confirmation before deleting the SQLite row. */
     private void removeEmployee() {
         if (!shiftsLoaded || hasLinkedShifts) {
             Toast.makeText(requireContext(), R.string.employee_has_shifts, Toast.LENGTH_LONG).show();
@@ -111,6 +114,7 @@ public class EmployeeFormFragment extends Fragment {
         }
     }
 
+    /** Validate name and role. Saving an existing employee as inactive also requires loaded shift data with no ongoing or future shifts. */
     private void saveEmployee() {
         String name = binding.editName.getText() != null ? binding.editName.getText().toString().trim() : "";
         String role = binding.editRole.getText() != null ? binding.editRole.getText().toString().trim() : "";

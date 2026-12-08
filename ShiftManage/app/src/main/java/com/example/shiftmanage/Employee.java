@@ -1,3 +1,5 @@
+/* Primary developers: Leo Dang.
+ * Purpose: Hold the employee record shared by the roster, forms and schedule. */
 package com.example.shiftmanage;
 
 public class Employee {

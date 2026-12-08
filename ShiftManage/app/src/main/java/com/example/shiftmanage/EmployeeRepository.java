@@ -1,3 +1,5 @@
+/* Primary developers: Leo Dang, Quang Duong.
+ * Purpose: Read and write employee records in SQLite. */
 package com.example.shiftmanage;
 
 import android.content.ContentValues;
@@ -23,6 +25,7 @@ public class EmployeeRepository {
         return instance;
     }
 
+    /** Update a positive employee ID or insert a new row. Updates return the supplied ID; inserts return the SQLite row ID or -1 on failure. */
     public long save(Employee emp) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -39,6 +42,7 @@ public class EmployeeRepository {
             return db.insert(EmployeeDatabaseHelper.TABLE_EMPLOYEES, null, values);
         }
     }
+    /** Remove the employee with this SQLite row ID and report whether a row was deleted. */
     public boolean delete(long id) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
 
@@ -77,6 +81,7 @@ public class EmployeeRepository {
         return emp;
     }
 
+    /** Read the current cursor row, converting the stored integer status to a boolean. */
     private Employee cursorToEmployee(Cursor cursor) {
         Employee emp = new Employee();
         emp.setId(cursor.getLong(cursor.getColumnIndexOrThrow(EmployeeDatabaseHelper.COLUMN_ID)));

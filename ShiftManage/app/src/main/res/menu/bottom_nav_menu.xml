@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Primary developers: Leo Dang.
+     Purpose: Define the three top-level destinations for bottom navigation. -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item

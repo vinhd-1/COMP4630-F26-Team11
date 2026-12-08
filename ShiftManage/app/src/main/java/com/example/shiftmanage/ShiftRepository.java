@@ -1,3 +1,5 @@
+/* Primary developers: Kyle Moreira.
+ * Purpose: Expose observable shift queries and dispatch writes to the database executor. */
 package com.example.shiftmanage;
 
 import android.content.Context;

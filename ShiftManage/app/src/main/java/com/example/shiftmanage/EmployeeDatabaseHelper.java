@@ -1,3 +1,5 @@
+/* Primary developers: Leo Dang.
+ * Purpose: Create and version the local SQLite employee table. */
 package com.example.shiftmanage;
 
 import android.content.Context;
@@ -30,6 +32,7 @@ public class EmployeeDatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(createTable);
     }
 
+    /** Recreate the employee table when the schema version changes. This discards existing rows. */
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_EMPLOYEES);

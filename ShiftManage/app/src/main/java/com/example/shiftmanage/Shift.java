@@ -1,3 +1,5 @@
+/* Primary developers: Kyle Moreira, Alexi Montesinos.
+ * Purpose: Represent a Room shift and compare same-day shift times in local time. */
 package com.example.shiftmanage;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;

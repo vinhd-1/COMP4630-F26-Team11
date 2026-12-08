@@ -1,22 +1,39 @@
 /*
+ * Project Team: Leo Dang, Quang Duong, Alexi Montesinos, Kyle Moreira
+ * Primary Developers: Leo Dang (activity and tab navigation), Alexi Montesinos (toolbar Up).
+ * Quang Duong contributed the original statement comment.
+ * Date: December 6, 2026 (documentation review)
+ * Purpose: Host the dashboard, employee and schedule destinations.
+ * External APIs/Libraries: AndroidX Navigation UI (Google), toolbar and bottom navigation,
+ * https://developer.android.com/guide/navigation ; AppCompat (Google), activity and toolbar,
+ * https://developer.android.com/jetpack/androidx/releases/appcompat .
+ * External Code References: Android Studio Empty Views Activity starter (activity and insets).
+ * Sources of Help: Android Studio Agent assisted with the employee feature. ChatGPT assisted
+ * with project setup guidance, documentation and this source-comment review. Each member
+ * should confirm any additional sources for their work before signing below.
+ */
+
+/*
 Mobile App Development I -- COMP.4630 Honor Statement
-The practice of good ethical behavior is essential for maintaining
-good order in the classroom, providing an enriching learning
-experience for students, and training as a practicing computing
-professional upon graduation. This practice is manifested in the
-University's Academic Integrity policy. Students are expected to
-strictly avoid academic dishonesty and adhere to the Academic
-Integrity policy as outlined in the course catalog. Violations will be
-dealt with as outlined therein. All programming assignments in this
-class are to be done by the student alone unless otherwise specified.
-No outside help is permitted except the instructor and approved
-tutors.
-I certify that the work submitted with this assignment is mine and was
-generated in a manner consistent with this document, the course
-academic policy on the course website on Canvas, and the UMass Lowell
-academic code.
-Date: 12/4/2026
-Name: Quang Duong, Leo Dang, Montesinos Alexi,Kyle Moreira
+
+The practice of good ethical behavior is essential for maintaining good order
+in the classroom, providing an enriching learning experience for students, and
+training as a practicing computing professional upon graduation. This practice
+is manifested in the University's Academic Integrity policy. Students are
+expected to strictly avoid academic dishonesty and adhere to the Academic
+Integrity policy as outlined in the course catalog. Violations will be dealt
+with as outlined therein. For this team project, your team must complete the
+app’s core design and implementation. Instructor-approved data APIs may supply
+external information, but must not replace the team’s own development of major
+features. External resources and assistance must be acknowledged as required by
+these instructions. Unauthorized assistance and presenting others’ work as your
+own are prohibited.
+I certify that the work submitted by our team is our own, except for approved
+and properly acknowledged external resources, and was completed in a manner
+consistent with this document, the course Academic Integrity Policy on Canvas,
+and the UMass Lowell Academic Integrity Policy.
+Date:
+Names:
 */
 package com.example.shiftmanage;
 
@@ -38,6 +55,7 @@ public class MainActivity extends AppCompatActivity {
     private NavController navController;
     private AppBarConfiguration appBarConfiguration;
 
+    /** Connect the toolbar and bottom tabs to the same navigation host and apply system-bar insets. */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -65,6 +83,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    /** Delegate toolbar Up to the navigation host, falling back to the activity when unhandled. */
     @Override
     public boolean onSupportNavigateUp() {
         return (navController != null

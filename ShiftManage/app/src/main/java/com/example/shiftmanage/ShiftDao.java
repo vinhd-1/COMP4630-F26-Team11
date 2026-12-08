@@ -1,3 +1,5 @@
+/* Primary developers: Kyle Moreira.
+ * Purpose: Define Room writes and observable shift queries by date or employee. */
 package com.example.shiftmanage;
 
 
