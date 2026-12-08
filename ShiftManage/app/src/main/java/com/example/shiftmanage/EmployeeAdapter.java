@@ -26,6 +26,10 @@ public class EmployeeAdapter extends RecyclerView.Adapter<EmployeeAdapter.Employ
         this.listener = listener;
     }
 
+    /**
+     * Updates the current list of employees and notifies the adapter to refresh the view.
+     * @param employees the new list of employees to display
+     */
     public void setEmployees(List<Employee> employees) {
         this.employeeList = employees;
         notifyDataSetChanged();

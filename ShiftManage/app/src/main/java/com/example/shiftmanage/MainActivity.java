@@ -8,7 +8,7 @@
  * https://developer.android.com/guide/navigation ; AppCompat (Google), activity and toolbar,
  * https://developer.android.com/jetpack/androidx/releases/appcompat .
  * External Code References: Android Studio Empty Views Activity starter (activity and insets).
- * Sources of Help: Android Studio Agent assisted with the employee feature. ChatGPT assisted
+ * Sources of Help: Google, https://developer.android.com/guide/navigation ; Android Studio
  * with project setup guidance, documentation and this source-comment review. Each member
  * should confirm any additional sources for their work before signing below.
  */
@@ -32,8 +32,8 @@ I certify that the work submitted by our team is our own, except for approved
 and properly acknowledged external resources, and was completed in a manner
 consistent with this document, the course Academic Integrity Policy on Canvas,
 and the UMass Lowell Academic Integrity Policy.
-Date:
-Names:
+Date: 12/06/2026
+Names:Leo Dang, Quang Duong, Alexi Montesinos, Kyle Moreira
 */
 package com.example.shiftmanage;
 

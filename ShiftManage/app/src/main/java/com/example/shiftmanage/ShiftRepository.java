@@ -31,7 +31,11 @@ public class ShiftRepository {
         return shiftDao.getByEmployee(empId);
     }
 
-    // no id yet means its new so insert it, otherwise update the row w that id
+    /**
+     * Inserts a new shift or updates an existing one based on whether an ID exists.
+     * Runs asynchronously on the database executor thread.
+     * @param shift the shift to save
+     */
     public void save(Shift shift) {
         ShiftDatabase.databaseWriteExecutor.execute(() -> {
             if (shift.id == null) {
