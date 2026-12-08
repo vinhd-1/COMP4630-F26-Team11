@@ -20,8 +20,12 @@ public abstract class ShiftDatabase extends RoomDatabase {
     static final ExecutorService databaseWriteExecutor =
             Executors.newFixedThreadPool(NUMBER_OF_THREADS);
 
-    // makes the db the first time, after that just hands back the same one
-    // synchronized so 2 screens cant both make one at the same time
+    /**
+     * Gets the singleton instance of the ShiftDatabase.
+     * Instantiates the database on the first call in a thread-safe manner.
+     * @param context the application context
+     * @return the database instance
+     */
     static ShiftDatabase getDatabase(final Context context) {
         if (INSTANCE == null) {
             synchronized (ShiftDatabase.class) {

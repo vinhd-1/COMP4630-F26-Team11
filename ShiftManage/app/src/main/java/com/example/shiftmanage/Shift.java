@@ -40,13 +40,21 @@ public class Shift {
                 && endTime.compareTo(toTime(now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE))) > 0);
     }
 
-    // calendar into a yyyy-mm-dd string for the db
+    /**
+     * Formats a Calendar instance into a yyyy-MM-dd string suitable for the database.
+     * @param c the Calendar to format
+     * @return the formatted date string
+     */
     public static String toDate(Calendar c) {
         return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(c.getTime());
     }
 
-    // opposite of toDate, yyyy-MM-dd string back into a calendar
-    // if it cant be read just give back today
+    /**
+     * Parses a yyyy-MM-dd string into a Calendar instance.
+     * Falls back to the current date if parsing fails.
+     * @param date the date string to parse
+     * @return the corresponding Calendar instance
+     */
     public static Calendar toCal(String date) {
         Calendar c = Calendar.getInstance();
         if (!isDate(date)) {
@@ -60,8 +68,11 @@ public class Shift {
         return c;
     }
 
-    //check its exactly yyyy-mM-dd and a real day
-    // setLenient false makes stuff like 2026-02-30 fail instead of rolling into march
+    /**
+     * Validates that a string is a properly formatted and real yyyy-MM-dd date.
+     * @param date the date string to check
+     * @return true if valid, false otherwise
+     */
     public static boolean isDate(String date) {
         if (date == null || !date.matches("\\d{4}-\\d{2}-\\d{2}")) {
             return false;
