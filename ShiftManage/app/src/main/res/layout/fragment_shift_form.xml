@@ -6,17 +6,21 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
+    android:background="@drawable/background_image"
     tools:context=".ShiftFormFragment">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_card_semi_transparent"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="24dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:textColor="#212121"
             android:text="@string/s_emp" />
 
         <Spinner
@@ -25,12 +29,11 @@
             android:id="@+id/sp_emp"
             android:layout_marginTop="4dp" />
 
-
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:textColor="#212121"
             android:text="@string/s_date" />
 
         <EditText
@@ -38,12 +41,15 @@
             android:layout_height="wrap_content"
             android:id="@+id/e_date"
             android:hint="@string/p_date"
+            android:textColor="#212121"
+            android:textColorHint="#757575"
             android:inputType="date" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:textColor="#212121"
             android:text="@string/s_start" />
 
         <Spinner
@@ -56,6 +62,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:textColor="#212121"
             android:text="@string/s_end" />
 
         <Spinner
@@ -70,9 +77,8 @@
             android:layout_height="wrap_content"
             android:id="@+id/t_err"
             android:layout_marginTop="16dp"
-            android:textColor="@android:color/holo_red_dark"
+            android:textColor="#D32F2F"
             android:visibility="gone" />
-
 
         <Button
             android:layout_width="match_parent"
@@ -87,6 +93,8 @@
             android:layout_height="wrap_content"
             android:id="@+id/b_del"
             android:layout_marginTop="8dp"
+            android:backgroundTint="#D32F2F"
+            android:textColor="#FFFFFF"
             android:text="@string/del"
             android:visibility="gone" />
     </LinearLayout>
