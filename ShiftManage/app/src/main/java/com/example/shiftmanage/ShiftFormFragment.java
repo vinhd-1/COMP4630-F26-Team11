@@ -79,8 +79,9 @@ public class ShiftFormFragment extends Fragment {
         // shiftId comes from edit on the schedule screen, date comes from add
         String date = "";
         if (getArguments() != null) {
-            shiftId = getArguments().getLong("shiftId", -1);
-            date = getArguments().getString("date", "");
+            ShiftFormFragmentArgs args = ShiftFormFragmentArgs.fromBundle(getArguments());
+            shiftId = args.getShiftId();
+            date = args.getDate();
         }
 
         // goes through every employee and only keeps the active ones

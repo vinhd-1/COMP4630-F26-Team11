@@ -46,7 +46,8 @@ public class EmployeeFormFragment extends Fragment {
         repository = EmployeeRepository.getInstance(requireContext());
 
         if (getArguments() != null) {
-            employeeId = getArguments().getLong("employeeId", -1);
+            EmployeeFormFragmentArgs args = EmployeeFormFragmentArgs.fromBundle(getArguments());
+            employeeId = args.getEmployeeId();
         }
 
         if (employeeId != -1) {

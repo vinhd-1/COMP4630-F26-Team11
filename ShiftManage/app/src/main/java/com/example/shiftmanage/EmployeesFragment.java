@@ -44,9 +44,10 @@ public class EmployeesFragment extends Fragment {
         statusViewModel = new ViewModelProvider(requireActivity()).get(EmployeeStatusViewModel.class);
 
         adapter = new EmployeeAdapter(employee -> {
-            Bundle bundle = new Bundle();
-            bundle.putLong("employeeId", employee.getId());
-            Navigation.findNavController(view).navigate(R.id.action_navigation_employees_to_employeeFormFragment, bundle);
+            EmployeesFragmentDirections.ActionNavigationEmployeesToEmployeeFormFragment action = 
+                EmployeesFragmentDirections.actionNavigationEmployeesToEmployeeFormFragment();
+            action.setEmployeeId(employee.getId());
+            Navigation.findNavController(view).navigate(action);
         });
 
         binding.recyclerEmployees.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -86,7 +87,9 @@ public class EmployeesFragment extends Fragment {
         });
 
         binding.fabAddEmployee.setOnClickListener(v -> {
-            Navigation.findNavController(v).navigate(R.id.action_navigation_employees_to_employeeFormFragment);
+            Navigation.findNavController(v).navigate(
+                EmployeesFragmentDirections.actionNavigationEmployeesToEmployeeFormFragment()
+            );
         });
     }
 
