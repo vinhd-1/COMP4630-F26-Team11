@@ -64,6 +64,11 @@ Early entries are retrospective. Where a weekly plan is unavailable, next steps 
 
 - **Documentation:** Completed remaining source code documentation requirements (Manifest/XML headers, formal Javadocs) and preserved the team Honor Statement and external references (PR #10).
 - **Leo:** Implemented Java Navigation Safe Args for employee and shift screens, upgrading Navigation to version 2.9.6 while preserving the Java/XML codebase (PR #11). Validated Safe Args with 14 successful manual navigation tests, 5 regression tests, 2 unit tests, successful debug build, and clean lint results.
+
+### December 10 — UI Polish and Final Polish
+
+- **Leo:** Polished the application UI by applying a consistent gradient background and semi-transparent rounded cards to all forms, rosters, and the dashboard (PR #13). Replaced the default launcher icon with a custom adaptive app icon generated using IconKitchen (PR #14).
+- **Documentation:** Updated the final README and DevelopmentLog to reflect the completed UI redesign, the custom app icon, and the final state of the integrated features. 
 - **Next steps:** All members: final regression testing, demo rehearsal, individual contribution review, presentation and final report. Confirm the presentation session (December 8 or 10) and submit the presentation PDF at least one day beforehand. Complete the final repository, Android Studio ZIP, APK and report by December 10 at 11:59 PM. Each member: complete the individual peer evaluation by December 11 at 11:59 PM.
 
 ---
