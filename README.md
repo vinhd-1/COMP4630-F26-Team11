@@ -6,12 +6,13 @@ ShiftManage is an Android application for small restaurant managers who need to 
 
 ## Current features
 
-As of December 7, 2026, the following features are integrated into `main`:
+As of December 10, 2026, the following features are integrated into `main`:
 
 - **Employees:** add, view, edit and remove employee records; validate required fields; search by name; filter by active or inactive status; confirm removal. Employees with linked shifts cannot be removed until those shifts are handled.
 - **Employee status:** deactivate or reactivate employees. Deactivation is blocked if an employee has a future or ongoing shift. Active status means available for scheduling, not currently clocked in.
 - **Schedule:** select a date and create, edit or delete same-day shifts for active employees. Required fields, dates and start/end time order are validated.
 - **Dashboard:** view total, active and inactive employee counts and today's scheduled shifts with employee names and times.
+- **UI & Icon:** uniform semi-transparent rounded cards, gradient backgrounds, responsive spacing, and a customized adaptive application icon.
 - **Local persistence:** employee records use SQLite and shift records use Room; both are stored on the device.
 - **Navigation and state:** one MainActivity hosts the Dashboard, Employees and Schedule fragments using bottom navigation, a toolbar, Navigation UI and View Binding. ViewModels and LiveData help maintain screen state; SavedStateHandle retains the employee status filter. Navigation arguments use Java Safe Args (Navigation 2.9.6) with generated Directions and Args classes.
 
@@ -19,7 +20,7 @@ As of December 7, 2026, the following features are integrated into `main`:
 
 | Member | Original responsibility | Contributions documented in GitHub |
 | --- | --- | --- |
-| Leo Dang | Shared models, storage, navigation and state recovery | Initial Android project, three-tab navigation, View Binding, Employee model, SQLite employee storage and repository, employee list/adapter, validated add/edit form, proposal upload, documentation setup, and Safe Args implementation and testing. |
+| Leo Dang | Shared models, storage, navigation and state recovery | Initial Android project, three-tab navigation, View Binding, Employee model, SQLite employee storage and repository, employee list/adapter, validated add/edit form, proposal upload, documentation setup, Safe Args implementation and testing, UI redesign (gradient background/rounded cards), and custom adaptive app icon. |
 | Quang Duong | Employee records, forms, validation and removal | Employee removal and confirmation, real-time employee name search, initial Honor Statement entry. |
 | Alexi Montesinos | Employee status, filters and dashboard | Status filters, dashboard counts and today's shifts, EmployeeStatusViewModel, linked-shift removal protection, deactivation rules, toolbar navigation fix, branch integration and reported regression testing. |
 | Kyle Moreira | Schedule, shift forms and scheduling validation | Date-based schedule, shift creation/editing/deletion, active employee selection, time validation, Shift model, Room database, DAO, repository and ScheduleViewModel. |
@@ -81,5 +82,6 @@ The project uses local Android storage rather than a third-party data API. The l
 | Material Components for Android | Google | https://github.com/material-components/material-components-android | Material input fields, switches and navigation controls |
 | JUnit 4 | JUnit project | https://junit.org/junit4/ | Local unit testing |
 | AndroidX Test / Espresso | Google | https://developer.android.com/training/testing/espresso | Android instrumentation and UI testing |
+| IconKitchen | Roman Nurik | https://icon.kitchen/ | Custom application adaptive launcher icon generation |
 
-Standard Android APIs and course techniques include SQLiteOpenHelper, View Binding, Fragments, ViewModel, LiveData and Bundle. Any borrowed code or additional assistance must be acknowledged in the relevant source files in accordance with the course policy. Documentation for this update was drafted with ChatGPT assistance using the project proposal and GitHub history; team members should review it for accuracy before submission.
+Standard Android APIs and course techniques include SQLiteOpenHelper, View Binding, Fragments, ViewModel, LiveData and Bundle. Any borrowed code or additional assistance must be acknowledged in the relevant source files in accordance with the course policy. Documentation for this update was drafted with ChatGPT and Gemini (Android Studio Agent) assistance using the project proposal and GitHub history; team members should review it for accuracy before submission.
